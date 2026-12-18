@@ -1,0 +1,200 @@
+/* Rohant Chadha, the stage. Absolute white, one name, one plush. */
+:root {
+  --paper: #ffffff;
+  --ink: #0f110d;
+  --ink-2: #555a51;
+  --ink-3: #8b9086;
+  --guide: #ff3d8b;
+  --name: 'Geist', 'Helvetica Neue', Arial, sans-serif;
+  --text: 'Satoshi', 'Helvetica Neue', Arial, sans-serif;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --pad: clamp(16px, 2.2vw, 28px);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+html { scroll-behavior: smooth; }
+body { font: 500 16px/1.5 var(--text); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ---------- top bar: the RC monogram the name turns into */
+.top { position: fixed; inset: 0 0 auto 0; z-index: 20; padding: var(--pad); pointer-events: none; }
+.logo {
+  pointer-events: auto; display: inline-flex; color: var(--ink); text-decoration: none;
+  font: 800 28px/0.9 var(--name); letter-spacing: -0.045em;
+}
+.logo span { display: inline-block; }
+.logo:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.js.intro .logo span { opacity: 0; }
+html:not(.live) .logo span { opacity: 1; }
+
+/* ---------- stage */
+.stage { position: relative; height: 100vh; height: 100svh; min-height: 540px; overflow: hidden; }
+
+.name {
+  position: absolute; left: 50%; top: 50%; margin: 0;
+  transform: translate(-50%, -50%);
+  font: 800 var(--fs, min(8.6vw, 156px))/0.9 var(--name);
+  letter-spacing: -0.045em; white-space: nowrap; color: var(--ink); width: max-content;
+  font-kerning: normal;
+}
+.name .w, .name .l { display: inline-block; }
+.name .bl { display: inline-block; width: 0; height: 0; vertical-align: baseline; }
+.name .lead { position: relative; z-index: 1; }   /* R and C stay on top when the name folds into them */
+.js.intro .name .tilt { transform-origin: 14% 96%; transform: rotate(19deg); }
+.live:not(.intro) .name .w { opacity: 0; }
+@media (max-width: 640px) {
+  .name { --fs: min(22vw, 104px); white-space: normal; text-align: left; line-height: 0.88; }
+  .name .w { display: block; white-space: nowrap; }
+  .name .sp { display: none; }
+}
+
+.guide {
+  position: absolute; left: 0; top: 0; height: 2px; width: 10px; border-radius: 2px;
+  background: var(--guide); transform-origin: 0 50%; opacity: 0; pointer-events: none;
+}
+
+/* the pieces the name breaks into; drawn behind the plush */
+.debris { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; }
+html:not(.live) .debris { display: none; }
+
+/* ---------- the plush: .plush is a point on the floor under its feet */
+.plush { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 3; }
+html:not(.live) .plush { display: none; }
+.plush { visibility: hidden; }
+.plush-rig, .plush-legs {
+  position: absolute; left: calc(var(--cw) / -2); bottom: 0;
+  width: var(--cw); height: var(--ch);
+}
+.plush-legs { pointer-events: none; }
+/* the feet and their shadows turn together when it twirls */
+.plush-feet { position: absolute; left: 0; bottom: 0; width: 0; height: 0; }
+/* the creature in parts: a body (and Rakh's head) on the rig, the legs behind it */
+.part { position: absolute; display: block; height: auto; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+.part.back { visibility: hidden; }   /* its back, shown only mid-twirl */
+.part.view { visibility: hidden; opacity: 0; }   /* the turnaround: shown only mid-twirl */
+.part.view.m { transform: scaleX(-1); }   /* the right-hand views are the left ones mirrored */
+.part.pose { opacity: 0; }   /* open hands, laid over the body as it opens them */
+.plush-side { position: absolute; inset: 0; visibility: hidden; }   /* side on: the walk in */
+.part.side-leg.far { filter: brightness(0.8); }   /* the far leg, in its shade */
+.fshadow {
+  position: absolute; left: calc(var(--cw) * -0.13); top: calc(var(--cw) * -0.035);
+  width: calc(var(--cw) * 0.26); height: calc(var(--cw) * 0.07); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 17, 13, 0.2), rgba(15, 17, 13, 0) 100%);
+}
+.plush-shadow {
+  position: absolute; left: calc(var(--cw) * -0.38); top: calc(var(--cw) * -0.05);
+  width: calc(var(--cw) * 0.76); height: calc(var(--cw) * 0.1); border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 17, 13, 0.26), rgba(15, 17, 13, 0.1) 60%, rgba(15, 17, 13, 0) 100%);
+}
+.poke {
+  position: absolute; left: 14%; top: 8%; width: 72%; height: 88%; border-radius: 45%;
+  background: none; border: 0; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- what it says: each line typed onto its own black bar, beside its head. His pick of the three
+   settings shown on 14 Dec ("highlight", after and2es and noth.in's inline labels; decision 33). No box,
+   no tail, nothing scales in. .ghost holds the whole line invisibly so the width is settled before the
+   typing starts; .tx is the typed part, drawn over it */
+.bubble {
+  position: absolute; left: 0; top: 0; z-index: 4; margin: 0;
+  width: max-content; max-width: min(var(--bw, 360px), calc(100vw - 32px));
+  padding: 0; background: none; border: 0; color: var(--ink);
+  font: 700 clamp(17px, 1.45vw, 21px)/1.6 var(--text); letter-spacing: -0.01em; white-space: pre-line;
+}
+.bubble .ghost { visibility: hidden; }
+.bubble .typed { position: absolute; left: 0; right: 0; top: 0; }
+.bubble .ghost, .bubble .tx { padding: 0.1em 0.42em 0.14em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.bubble .tx { background: var(--ink); color: var(--paper); }
+.bubble .tx:empty { padding: 0; }
+.bubble { visibility: hidden; }
+html:not(.live) .bubble { display: none; }
+
+/* the body and head, turning as one piece about the right foot when it twirls */
+.plush-turn { position: absolute; inset: 0; }
+
+/* Rakh in 3D: one rendered picture a frame, his floor shadow part of it (characters/rakh/3d). The cut-out
+   puppet and its CSS shadows stand down; the poke button stays for the tap */
+.plush-3d { position: absolute; display: block; pointer-events: none; }
+html[data-mode="3d"] .plush-rig > :not(.poke), html[data-mode="3d"] .plush-feet, html[data-mode="3d"] .plush-shadow { display: none; }
+/* his drawings (ChatGPT, characters/rakh/src): the frames replace the puppet; the shadow stays under them */
+html[data-mode="frames"] .plush-rig > :not(.poke), html[data-mode="frames"] .plush-feet { display: none; }
+/* the front puppet (cast-22): while it walks, shoves and kicks, its parts show and the drawings' canvas hides */
+html[data-mode="frames"] .plush-legs { display: none; }
+html.puppet[data-mode="frames"] .plush-rig > :not(.poke), html.puppet[data-mode="frames"] .plush-feet, html.puppet[data-mode="frames"] .plush-legs { display: block; }
+html.puppet[data-mode="frames"] .fshadow { display: none; }   /* the page's own shadow is enough */
+html.puppet[data-mode="frames"] .plush-3d { visibility: hidden; }
+html[data-mode="frames"] .plush-shadow { left: calc(var(--cw) * -0.27); top: calc(var(--cw) * -0.04); width: calc(var(--cw) * 0.54); height: calc(var(--cw) * 0.08); }
+
+/* "tap to dance": small and grey, just off the pointer, only while it is on his fur (Rohant, 14 Dec) */
+.hint {
+  position: absolute; left: 0; top: 0; z-index: 6; margin: 0; visibility: hidden; pointer-events: none;
+  font: 500 12px/1 var(--text); letter-spacing: 0; color: var(--ink-2); white-space: nowrap;
+  /* a quiet chip: it sits on his grey fur, so it needs its own ground to be read at this size */
+  padding: 5px 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 1px 2px rgba(15, 17, 13, 0.08);
+}
+html:not(.live) .hint { display: none; }
+
+/* ---------- the two choices it holds out: small black labels at its hands. The label stays 38 px (36 on
+   a phone); the thing you tap is 46 px (44), through an invisible extension (chatgpt-006) */
+.choices { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.choice {
+  position: absolute; left: 0; top: 0; pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 13px;
+  border-radius: 3px; background: var(--ink); color: var(--paper);
+  font: 700 15px/1 var(--text); letter-spacing: -0.005em; text-decoration: none; white-space: nowrap;
+  transition: translate 0.22s var(--ease-snap), background-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.choice::before { content: ''; position: absolute; left: 0; right: 0; top: -4px; bottom: -4px; }
+.choice svg { width: 15px; height: 15px; transition: translate 0.22s var(--ease-snap); }
+.choice:active { translate: 0 1px; background: #2b2e29; }   /* pressed, on any pointer */
+.choice:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) and (min-width: 768px) {
+  .choice:hover { translate: 0 -2px; }
+  .choice-work:hover svg { translate: 3px 0; }
+}
+.live .choice { visibility: hidden; }
+@media (max-width: 640px) { .choice { height: 36px; font-size: 14px; } }
+html:not(.live) .choices { inset: auto 0 16% 0; display: flex; gap: 12px; justify-content: center; }
+html:not(.live) .choice { position: static; }
+
+.skip {
+  position: absolute; right: var(--pad); bottom: var(--pad); z-index: 6;
+  font: 700 14px/1 var(--text); color: var(--ink-2); background: none; border: 0;
+  padding: 12px 6px; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(85, 90, 81, 0.35);
+  text-underline-offset: 4px;
+}
+.skip:hover { color: var(--ink); }
+.skip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+html:not(.live) .skip, .live:not(.intro) .skip { display: none; }
+
+/* ---------- placeholders for what comes next */
+.stub { min-height: 70vh; padding: 96px var(--pad); border-top: 1px solid rgba(15, 17, 13, 0.1); }
+.stub h2 { font: 800 clamp(40px, 6vw, 88px)/0.95 var(--name); letter-spacing: -0.04em; margin: 0 0 16px; }
+.stub p { color: var(--ink-2); max-width: 52ch; margin: 0; }
+
+/* Keyboard and asset-failure states retain the same white stage. */
+.poke:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+.skip { min-height: 44px; }
+html:not(.live) .choices { flex-wrap: wrap; padding-inline: 16px; }
+html:not(.live) .choice { max-width: 100%; }
+::selection { background: #dce6c8; color: var(--ink); }
+@media (prefers-reduced-motion: reduce) {
+  .choice, .choice svg { transition: none; }
+  .choice:hover, .choice:active, .choice-work:hover svg { translate: none; }
+}
+
+/* A short landscape screen uses the same side-by-side composition. */
+@media (min-width: 641px) and (max-height: 540px) { .stage { min-height: 360px; } }
+.patch[hidden] { display: none; }
+.poke:disabled { cursor: default; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+/* Replay stays reachable without covering the character or phone choices. */
+.replay { pointer-events: auto; position: absolute; right: var(--pad); top: var(--pad); min-height: 44px; padding: 10px 6px; border: 0; background: var(--paper); color: var(--ink-2); font: 700 14px/1 var(--text); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.replay:hover { color: var(--ink); }
+.replay:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 4px; }
+html:not(.live) .replay { display: none; }
+@media (prefers-reduced-motion: reduce) { .replay { display: none; } }

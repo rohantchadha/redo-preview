@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rohant Chadha, product designer</title>
+<meta name="description" content="Rohant Chadha is a product designer in Gurugram. He designs apps and websites.">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@800&display=block">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap">
+<link rel="stylesheet" href="css/stage.css?v=cast-22">
+<script>
+(function (r) {
+  r.classList.replace('no-js', 'js');
+  // decide before first paint whether the intro plays, so the end state never flashes
+  try {
+    var q = new URLSearchParams(location.search);
+    var force = q.has('intro') || q.has('t') || q.has('cap');
+    var seen = sessionStorage.getItem('rc-seen') === '1';
+    var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!calm && (force || !(seen || q.has('still')))) r.classList.add('intro');
+  } catch (e) { r.classList.add('intro'); }
+  // if the script never runs, never leave a blank stage
+  setTimeout(function () { if (!r.classList.contains('live')) r.classList.remove('intro'); }, 5000);
+})(document.documentElement);
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="js/chars.js?v=cast-22" defer></script>
+<script src="js/rakh3d.js?v=cast-22" defer></script>
+<script src="js/rakh2d.js?v=cast-22" defer></script>
+<script src="js/intro.js?v=cast-22" defer></script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="./" aria-label="Rohant Chadha, home"><span class="lr">R</span><span class="lc">C</span></a>
+  <button class="replay" type="button">Replay intro</button>
+</header>
+
+<main>
+  <section class="stage" aria-label="Intro">
+    <h1 class="name" aria-label="Rohant Chadha">
+      <span class="w" aria-hidden="true"><span class="l lead">R</span><span class="l">o</span><span class="l">h</span><span class="l">a</span><span class="l">n</span><span class="l">t</span></span><span class="sp" aria-hidden="true"> </span><span class="w" aria-hidden="true"><span class="l lead">C</span><span class="l">h</span><span class="l">a</span><span class="l">d</span><span class="l">h</span><span class="l tilt">a</span><i class="bl"></i></span>
+    </h1>
+    <span class="guide" aria-hidden="true"></span>
+    <canvas class="debris" aria-hidden="true"></canvas>
+
+    <div class="plush">
+      <span class="plush-shadow"></span>
+      <div class="plush-feet"><span class="fshadow fshadow-l"></span><span class="fshadow fshadow-r"></span><div class="plush-legs"></div></div>
+      <div class="plush-rig">
+        <button class="poke" type="button" aria-label="Make the character dance"></button>
+      </div>
+    </div>
+    <span class="hint" aria-hidden="true">tap to dance</span>
+
+    <p class="bubble"><span class="sr-only">A product designer. I design apps and websites. Simple as that.</span><span class="ghost" aria-hidden="true">A product designer.
+I design apps and websites.
+Simple as that.</span><span class="typed" aria-hidden="true"><span class="tx"></span></span></p>
+
+    <nav class="choices" aria-label="Where to next">
+      <a class="choice choice-work" href="#work"><span>See my work</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="choice choice-about" href="#about"><span>Know about me</span></a>
+    </nav>
+
+    <button class="skip" type="button">Skip intro</button>
+  </section>
+
+  <section id="work" class="stub">
+    <h2>Work</h2>
+    <p>Case studies go here next.</p>
+  </section>
+  <section id="about" class="stub">
+    <h2>About me</h2>
+    <p>Rohant Chadha, product designer in Gurugram. The about page goes here next.</p>
+  </section>
+</main>
+</body>
+</html>
